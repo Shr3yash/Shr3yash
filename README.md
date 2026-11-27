@@ -1,6 +1,6 @@
 # Shreyash Bhatkar
 
-MCS @ UIUC (GPA 4.0). Graduate researcher at SSAIL under Prof. Minjia Zhang. Before that, ~2.5 years at Oracle on telecom billing systems that handled 10M+ transactions a day.
+MCS @ UIUC. Graduate researcher at SSAIL under Prof. Minjia Zhang. Before that, ~2.5 years at Oracle on telecom billing systems that handled 10M+ transactions a day.
 
 I spend most of my time on LLM serving and RL post-training infra: speculative decode correctness, LoRA/weight-sync edge cases, and the places where train and serve disagree under load.
 
@@ -12,12 +12,14 @@ I spend most of my time on LLM serving and RL post-training infra: speculative d
 
 **SSAIL** — GRPO post-training for agentic coding models on NCSA DeltaAI and AWS, with SWE-Bench Verified eval in Docker sandboxes. Recent debugging: an NCCL weight-sync hang that only showed up under certain topologies, and a fake 3.8× "speedup" that was really asymmetric GPU allocation.
 
-**Upstream contributions** (vLLM, SGLang, verl) — correctness fixes on the serving/RL path:
+**Upstream contributions** (vLLM, SGLang, verl, python-chess) — correctness fixes on the serving/RL path:
 - vLLM: reject chat turns the Jinja template silently drops instead of returning 200 with a truncated prompt
 - vLLM: Model Runner V2 LoRA + speculative decode (logits / lm_head row alignment)
 - vLLM: skip plain draft speculation past an independent draft model's `max_model_len` instead of CUDA-IMA'ing
 - verl: FSDP hybrid-engine sleep/wake sync for merged LoRA (level-1 path)
 - SGLang: Falcon-H1 tied LM-head — avoid in-place `.float()` on the shared head
+- python-chess: fix `read_game()` variation handling after illegal moves
+- python-chess: fix `set_clock` / `set_emt` rounding that could emit 60 seconds
 
 ---
 
@@ -76,7 +78,7 @@ Feature engineering on 15GB+ / 25 years of market data; SARIMA + SHAP for foreca
 
 ## Education
 
-**UIUC** — MCS, GPA 4.0/4.0
+**UIUC** — MCS
 
 **VIT Pune** — B.Tech Electronics & Telecommunication, CGPA 8.82/10
 
